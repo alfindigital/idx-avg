@@ -997,7 +997,7 @@ export function Calculator() {
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary shadow-lg shadow-primary/25">
               <img
-                src="/icon-512.png"
+                src="/logo-80.webp"
                 alt="IDXAvg"
                 width={40}
                 height={40}
