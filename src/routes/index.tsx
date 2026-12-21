@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { Calculator } from "@/components/calculator";
+import { SeoContent } from "@/components/seo-content";
+import { faqJsonLd } from "@/lib/faq";
 
 const numish = z.union([z.string(), z.number()]).optional().catch(undefined);
 
@@ -15,7 +17,7 @@ const searchSchema = z
   })
   .catch({});
 
-const SITE = "https://idx-avg.lovable.app";
+const SITE = "https://avg.lotmetrik.my.id";
 const OG_IMAGE = `${SITE}/og.jpg`;
 
 export const Route = createFileRoute("/")({
@@ -71,44 +73,7 @@ export const Route = createFileRoute("/")({
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Apa itu rata-rata saham?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Rata-rata saham adalah strategi membeli tambahan lot saham di harga berbeda untuk menurunkan (rata-rata turun) atau menaikkan (rata-rata naik) harga rata-rata pembelian. IDXAvg membantu menghitung rata-rata baru dan lot yang dibutuhkan sebelum eksekusi.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Bagaimana cara menghitung rata-rata turun saham?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Rumus: rata-rata baru = (rata-rata lama × lot lama × 100 + harga beli × lot tambah × 100) ÷ ((lot lama + lot tambah) × 100). IDXAvg melakukan ini otomatis dengan validasi tick-size IDX.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Apakah IDXAvg gratis?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Ya, IDXAvg 100% gratis, tanpa registrasi, dan bisa dipasang sebagai aplikasi (PWA) di HP maupun desktop.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Apa itu tick-size atau fraksi harga IDX?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Fraksi harga IDX adalah kelipatan minimum perubahan harga: di bawah 200 (Rp1), 200–<500 (Rp2), 500–<2000 (Rp5), 2000–<5000 (Rp10), dan 5000 ke atas (Rp25). IDXAvg memvalidasi otomatis sesuai aturan terbaru bursa.",
-                },
-              },
-            ],
-          }),
+          children: JSON.stringify(faqJsonLd()),
         },
       ],
     };
@@ -116,5 +81,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <Calculator />;
+  return (
+    <>
+      <Calculator />
+      <SeoContent />
+    </>
+  );
 }

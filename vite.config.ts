@@ -10,8 +10,10 @@ import { VitePWA } from "vite-plugin-pwa";
 // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
 // @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
 export default defineConfig({
+  nitro: false,
   tanstackStart: {
     server: { entry: "server" },
+    prerender: { enabled: true, crawlLinks: true, failOnError: true },
   },
   vite: {
     plugins: [

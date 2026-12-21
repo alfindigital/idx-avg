@@ -1,8 +1,13 @@
 # IDXAvg
 
-> Kalkulator rata-rata saham IDX — hitung harga rata-rata & lot tambahan sebelum beli, dengan auto tick-size, mobile-first, dan gratis.
+> Alat hitung rata-rata saham IDX: harga rata-rata baru dan lot tambahan dengan validasi tick-size (fraksi harga) bursa. Gratis, tanpa registrasi, mobile-first. Hanya berhitung, bukan rekomendasi.
 
-## Pages
+## Halaman
 
-- [Home](https://idx-avg.lovable.app/): Kalkulator rata-rata saham IDX dengan auto tick-size.
-- [Buat / Kalkulator](https://idx-avg.lovable.app/buat): Buka langsung kalkulator rata-rata saham IDX, hitung rata-rata turun dan lot tambahan.
+- [Beranda](https://avg.lotmetrik.my.id/): Kalkulator rata-rata saham IDX dengan auto tick-size, plus FAQ.
+- [Buat / Kalkulator](https://avg.lotmetrik.my.id/buat): Buka langsung kalkulator, hitung rata-rata baru dan lot tambahan.
+- [Kalkulator ARA ARB](https://avg.lotmetrik.my.id/kalkulator-ara-arb): Hitung batas Auto Rejection Atas dan Bawah dari harga penutupan.
+
+## Rumus
+
+rata-rata baru = (rata-rata lama × lot lama × 100 + harga tambahan × lot tambah × 100) ÷ ((lot lama + lot tambah) × 100)

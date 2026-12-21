@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AraArbCalculator } from "@/components/ara-arb-calculator";
 
-const SITE = "https://idx-avg.lovable.app";
+const SITE = "https://avg.lotmetrik.my.id";
 const PAGE_URL = `${SITE}/kalkulator-ara-arb`;
 const DESCRIPTION =
   "Kalkulator ARA ARB saham IDX — hitung batas Auto Rejection Atas & Bawah dari harga penutupan, otomatis sesuai fraksi harga (tick size). Gratis.";
