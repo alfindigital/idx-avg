@@ -1,47 +1,45 @@
-# IDX AVG — Kalkulator Averaging Saham IDX
+# IDXAvg: Kalkulator Rata-rata Saham IDX
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://typescriptlang.org)
 
-Kalkulator averaging saham IDX/BEI yang cepat dan mobile-first. Hitung harga rata-rata setelah averaging up/down, tampilkan P&L, dan rencanakan strategi entry berikutnya.
+Kalkulator gratis untuk investor saham Indonesia yang ingin tahu harga rata-rata baru dan jumlah lot tambahan sebelum membeli lagi (averaging). Tampilan mobile-first, tanpa daftar akun.
 
----
+**Coba langsung: https://avg.lotmetrik.my.id**
 
-## Fitur
+## Yang bisa dilakukan
 
-- 📊 **Averaging Calculator** — Rata-rata harga beli setelah tambah lot
-- 📉 **P&L Realtime** — Hitung untung/rugi berdasarkan harga saat ini
-- ⌨️ **Keyboard Shortcuts** — Operasi cepat tanpa mouse
-- 📱 **Mobile First** — Dioptimalkan untuk penggunaan di HP
-- 🕓 **Riwayat** — Simpan kalkulasi sebelumnya
-- 📲 **PWA** — Installable
+- Hitung harga rata-rata baru setelah menambah lot, termasuk harga break-even.
+- Hitung berapa lot tambahan yang dibutuhkan untuk mencapai target rata-rata.
+- Harga otomatis mengikuti tick size (fraksi harga) IDX.
+- Opsi biaya beli dan jual.
+- Riwayat hitungan yang bisa diekspor dan diimpor, serta pintasan keyboard.
+- Halaman terpisah Kalkulator ARA ARB (`/kalkulator-ara-arb`).
+- Bahasa Indonesia dan Inggris, bisa dipasang sebagai PWA.
 
----
+## Cara menjalankan di komputer sendiri
 
-## Quick Start
+Butuh [Bun](https://bun.sh) (ada file `bun.lock`).
 
 ```bash
 git clone https://github.com/alfindigital/idx-avg.git
 cd idx-avg
-npm install
-npm run dev
-npm run build
+bun install
+bun run dev      # server pengembangan, alamat tampil di terminal
+bun run build    # build produksi
+bun run test     # tes unit (vitest)
+bun run lint     # ESLint
 ```
 
----
+Dibangun dengan TanStack Start, React, Tailwind CSS, shadcn/ui, dan Vite. Rumus ada di `src/lib/calc.ts`.
 
-## Stack
+## Catatan privasi
 
-- TanStack Start + TypeScript 5
-- Tailwind CSS + shadcn/ui
-- PWA ready
+Riwayat hitungan disimpan di penyimpanan lokal browser kamu. Situs live memakai Microsoft Clarity untuk statistik pengunjung, dan hosting Lovable menambahkan skrip statistiknya sendiri.
 
----
+## Catatan
 
-## Kontribusi
+Alat bantu hitung, bukan saran investasi.
 
-Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
+## Kontribusi dan lisensi
 
-## Lisensi
-
-[MIT](LICENSE)
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md). Lisensi [MIT](LICENSE).
