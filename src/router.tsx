@@ -9,6 +9,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Cloudflare Pages menyajikan folder prerender dengan garis miring di akhir (/buat/).
+    trailingSlash: "always",
     defaultPreloadStaleTime: 0,
   });
 

@@ -1,17 +1,18 @@
 // Buat service worker (Workbox) setelah prerender. vite-plugin-pwa tidak menulis sw.js
-// saat build prerender, jadi dibuat di sini dengan konfigurasi yang sama dari vite.config.ts.
+// saat build prerender, jadi seluruh pengaturannya ada di sini.
 import { generateSW } from "workbox-build";
 
 const { count, size, warnings } = await generateSW({
   globDirectory: "dist/client",
   globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
-  globIgnores: ["sw.js", "workbox-*.js"],
+  globIgnores: ["sw.js", "404.html", "workbox-*.js"],
   swDest: "dist/client/sw.js",
   skipWaiting: true,
   clientsClaim: true,
   cleanupOutdatedCaches: true,
-  navigateFallback: "/",
-  navigateFallbackDenylist: [/^\/api\//, /^\/sitemap\.xml/, /^\/~/],
+  // Semua halaman sudah jadi berkas statis, jadi tidak perlu navigateFallback. Kueri (?dd=, ?ref=) dibaca di
+  // browser, maka halaman precache tetap cocok. Alamat ngawur diteruskan ke jaringan supaya dapat 404 asli.
+  ignoreURLParametersMatching: [/.*/],
   runtimeCaching: [
     {
       urlPattern: ({ request }) => request.mode === "navigate",

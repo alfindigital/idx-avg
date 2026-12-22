@@ -5,8 +5,8 @@
 ## Halaman
 
 - [Beranda](https://avg.lotmetrik.my.id/): Kalkulator rata-rata saham IDX dengan auto tick-size, plus FAQ.
-- [Buat / Kalkulator](https://avg.lotmetrik.my.id/buat): Buka langsung kalkulator, hitung rata-rata baru dan lot tambahan.
-- [Kalkulator ARA ARB](https://avg.lotmetrik.my.id/kalkulator-ara-arb): Hitung batas Auto Rejection Atas dan Bawah dari harga penutupan.
+- [Buat / Kalkulator](https://avg.lotmetrik.my.id/buat/): Buka langsung kalkulator, hitung rata-rata baru dan lot tambahan.
+- [Kalkulator ARA ARB](https://avg.lotmetrik.my.id/kalkulator-ara-arb/): Hitung batas Auto Rejection Atas dan Bawah dari harga penutupan.
 
 ## Rumus
 

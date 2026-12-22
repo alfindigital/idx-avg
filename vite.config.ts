@@ -22,35 +22,7 @@ export default defineConfig({
         injectRegister: null, // we register manually with iframe/preview guards
         devOptions: { enabled: false },
         manifest: false, // use existing public/manifest.webmanifest
-        workbox: {
-          globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
-          navigateFallback: "/",
-          navigateFallbackDenylist: [/^\/api\//, /^\/sitemap\.xml/, /^\/~/],
-          runtimeCaching: [
-            {
-              urlPattern: ({ request }) => request.mode === "navigate",
-              handler: "NetworkFirst",
-              options: {
-                cacheName: "html",
-                networkTimeoutSeconds: 3,
-              },
-            },
-            {
-              urlPattern: ({ request }) =>
-                ["style", "script", "worker"].includes(request.destination),
-              handler: "StaleWhileRevalidate",
-              options: { cacheName: "assets" },
-            },
-            {
-              urlPattern: ({ request }) => ["image", "font"].includes(request.destination),
-              handler: "CacheFirst",
-              options: {
-                cacheName: "media",
-                expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              },
-            },
-          ],
-        },
+        // Pengaturan service worker ada di scripts/postbuild.mjs.
       }),
     ],
   },

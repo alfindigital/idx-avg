@@ -21,10 +21,10 @@ export const Route = createFileRoute("/buat")({
         content:
           "Buka langsung kalkulator rata-rata saham IDX. Hitung rata-rata turun, lot tambahan, dan break-even dengan auto tick-size.",
       },
-      { property: "og:url", content: "https://avg.lotmetrik.my.id/buat" },
+      { property: "og:url", content: "https://avg.lotmetrik.my.id/buat/" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://avg.lotmetrik.my.id/buat" }],
+    links: [{ rel: "canonical", href: "https://avg.lotmetrik.my.id/buat/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/buat")({
               "@type": "ListItem",
               position: 2,
               name: "Hitung Rata-rata",
-              item: "https://avg.lotmetrik.my.id/buat",
+              item: "https://avg.lotmetrik.my.id/buat/",
             },
           ],
         }),
