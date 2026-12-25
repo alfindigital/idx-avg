@@ -104,6 +104,7 @@
   },
   "overrides": {
     "seroval": "1.9.1",
-    "seroval-plugins": "1.9.1"
+    "seroval-plugins": "1.9.1",
+    "glob": "^14.0.9"
   }
 }
